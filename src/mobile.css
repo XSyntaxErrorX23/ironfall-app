@@ -1,0 +1,587 @@
+﻿#pad,
+#touchHelp {
+  display: none;
+}
+.touch {
+  --left: max(12px, env(safe-area-inset-left));
+  --right: max(12px, env(safe-area-inset-right));
+  --top: max(9px, env(safe-area-inset-top));
+  --bottom: max(12px, env(safe-area-inset-bottom));
+  --tile: clamp(46px, 13.4vmin, 68px);
+  --gap: clamp(5px, 1.6vmin, 10px);
+  --stick: clamp(100px, 30vmin, 156px);
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.touch,
+.touch body,
+.touch #hangar,
+.touch #hud {
+  overflow: hidden;
+}
+.touch body {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+}
+.touch button,
+.touch select {
+  touch-action: manipulation;
+}
+.touch #hud,
+.touch #hud button,
+.touch #stick {
+  touch-action: none;
+}
+.touch #pad {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.touch #weapons,
+.touch .drag,
+.touch .hangar-id {
+  display: none;
+}
+.touch #stick {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(var(--bottom) + 0.3 * var(--tile));
+  left: calc(var(--left) + 2vw);
+  width: var(--stick);
+  height: var(--stick);
+  border-radius: 50%;
+  background: radial-gradient(circle, #15263580 46%, #162332a8 47%, #0c111960 69%, #c5ebffcc 70%);
+  border: 1px solid #d0efffa6;
+  box-shadow: 0 2px 7px #02111e6b;
+  display: grid;
+  place-items: center;
+}
+#stick:before,
+#stick:after {
+  content: '';
+  position: absolute;
+  width: 91%;
+  height: 1px;
+  background: #fafbff80;
+}
+#stick:after {
+  transform: rotate(90deg);
+}
+#stick i {
+  width: 42%;
+  height: 42%;
+  border: 2px solid #b7fcff;
+  border-radius: 50%;
+  z-index: 1;
+  background: radial-gradient(circle, #a4fbffcc 10%, #2d6976b0 12%, #0e2431e0 70%);
+  box-shadow: 0 0 12px #45e5ff66;
+}
+#actions {
+  position: absolute;
+  right: var(--right);
+  bottom: var(--bottom);
+  display: grid;
+  grid-template-columns: repeat(3, var(--tile));
+  grid-auto-rows: var(--tile);
+  gap: var(--gap);
+}
+.touch #actions button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid #dbeeff8c;
+  border-radius: 22%;
+  color: #f2fbff;
+  background: #07121dda;
+  font: 700 clamp(9px, 2.3vmin, 12px) Mono;
+  letter-spacing: 0.015em;
+  box-shadow:
+    0 2px 6px #0004,
+    inset 0 0 6px #9ad3e618;
+}
+#actions svg {
+  width: 42%;
+  height: 42%;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.touch #actions [data-action='fire'] {
+  grid-column: span 2;
+  border-radius: 13px;
+  flex-direction: row;
+  gap: 7px;
+  color: #101820;
+  background: #ffbe36f5;
+  border-color: #ffde81;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+#actions [data-action='fire'] svg {
+  width: 25%;
+  height: 56%;
+}
+.touch #actions [data-action='dash'],
+.touch #actions [data-action='blade'] {
+  color: #8af5ff;
+  border-color: #76f1ffc9;
+}
+.touch #actions .waiting {
+  color: #bac2c9;
+  border-color: #c1c3c657;
+  background: #0c1119a1;
+}
+.touch #actions .down,
+.touch #actions .primed {
+  background: #bcfaff;
+  color: #021b23;
+  transform: scale(0.96);
+}
+.touch #hud {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.touch #pause {
+  width: 44px;
+  height: 44px;
+  top: var(--top);
+  right: var(--right);
+  font-size: 15px;
+}
+.touch #clock {
+  top: calc(var(--top) + 15px);
+  right: calc(var(--right) + 52px);
+}
+.touch #meters {
+  top: var(--top);
+  left: var(--left);
+  bottom: auto;
+  min-width: 0;
+  width: clamp(125px, 22vw, 190px);
+  padding: 5px 9px 2px;
+  line-height: 1.2;
+}
+.touch #wave {
+  left: var(--left);
+  top: calc(var(--top) + 57px);
+  padding: 3px 7px;
+  font-size: 9px;
+}
+.touch #boss {
+  top: var(--top);
+  min-width: 0;
+  width: clamp(200px, 36vw, 355px);
+  padding: 6px 10px;
+}
+.touch #status {
+  top: calc(var(--top) + 55px);
+  font-size: clamp(11px, 2.85vmin, 16px);
+}
+.touch #cross {
+  width: 28px;
+  height: 28px;
+}
+.touch #readout {
+  bottom: var(--bottom);
+  padding: 5px;
+  gap: 8px;
+  font-size: 10px;
+}
+.touch #cut {
+  font-size: 12px;
+  top: 33%;
+  left: 50%;
+}
+.touch .marker {
+  font-size: 9px;
+}
+.touch #touchHelp {
+  display: block;
+}
+#touchHelp p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0.7em 0;
+  max-width: none;
+}
+#touchHelp b {
+  color: var(--gold);
+}
+.touch dialog {
+  max-height: calc(100dvh - var(--top) - var(--bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.touch dialog button {
+  height: 44px;
+}
+.touch header {
+  top: var(--top);
+  left: var(--left);
+  right: var(--right);
+}
+.touch #sound,
+.touch #controls {
+  height: 42px;
+  min-width: 42px;
+}
+.touch #controls {
+  font-size: 11px;
+}
+.touch footer {
+  right: var(--right);
+  left: var(--left);
+  bottom: var(--bottom);
+}
+.touch .livery {
+  margin-left: auto;
+  gap: 17px;
+}
+.touch #colors {
+  gap: 14px;
+}
+.touch #colors button {
+  width: 26px;
+  height: 26px;
+}
+.touch .brief #contracts button {
+  width: 42px;
+  height: 38px;
+  padding: 0;
+  min-width: 0;
+}
+.touch .difficulty select {
+  min-height: 38px;
+}
+.touch #workshop {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.touch #workshop .sheet button,
+.touch #tabs button {
+  min-height: 39px;
+}
+.touch #workshop .sheet select {
+  height: 36px;
+}
+.touch #workshop .sheet label {
+  min-height: 43px;
+}
+.touch #workshop #done {
+  position: sticky;
+  bottom: 0;
+  min-height: 42px;
+}
+.touch #fps {
+  left: 49%;
+  top: 0;
+}
+@media (orientation: portrait) {
+  .touch header {
+    left: max(5vw, var(--left));
+    right: max(5vw, var(--right));
+  }
+  .touch #controls {
+    width: 42px;
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .touch #controls svg {
+    width: 20px;
+    height: 20px;
+  }
+  .touch .logo {
+    font-size: clamp(18px, 5vw, 29px);
+  }
+  .touch .online {
+    display: none;
+  }
+  .touch main {
+    background: linear-gradient(
+      0deg,
+      #050b12 0%,
+      #050b12ed 31%,
+      transparent 56%,
+      transparent 80%,
+      #02060cd4
+    );
+  }
+  .touch .brief,
+  .touch #workshop {
+    left: 5vw;
+    top: auto;
+    bottom: calc(var(--bottom) + 46px);
+    width: 90vw;
+    transform: none;
+  }
+  .touch .brief {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(6px, 1.1dvh, 14px);
+  }
+  .touch .brief .eyebrow {
+    gap: 0.8em;
+  }
+  .touch #contracts {
+    margin-left: auto;
+  }
+  .touch .brief h1 {
+    margin: 0;
+    font-size: min(13vw, 6.7dvh);
+    line-height: 0.97;
+  }
+  .touch h1 br,
+  .touch .intel {
+    display: none;
+  }
+  .touch .brief p {
+    font-size: clamp(13px, 3.7vw, 18px);
+    max-width: none;
+    line-height: 1.38;
+  }
+  .touch .difficulty {
+    margin: 0;
+    gap: 1em;
+  }
+  .touch #multiplier {
+    margin-left: auto;
+  }
+  .touch #deploy,
+  .touch #bayActions {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+    display: flex;
+  }
+  .touch #deploy,
+  .touch #bayActions button {
+    height: clamp(42px, 5.5dvh, 62px);
+    font-size: 13px;
+  }
+  .touch #deploy {
+    font-size: 16px;
+  }
+  .touch #bayActions svg {
+    display: block;
+  }
+  .touch footer {
+    left: 5vw;
+    right: 5vw;
+  }
+  .touch .livery {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .touch .livery strong {
+    font-size: 12px;
+  }
+  .touch #workshop {
+    max-height: 46dvh;
+    background: #07111af0;
+    padding: 10px 10px 0;
+  }
+  .touch #workshop h2 {
+    display: none;
+  }
+  .touch #workshop .eyebrow {
+    margin-bottom: 7px;
+  }
+  .touch #tabs button {
+    font-size: clamp(10px, 2.7vw, 14px);
+  }
+  .touch #classes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5px;
+  }
+  .touch #workshop #classes button {
+    padding: 0 5px;
+    gap: 0;
+    font-size: 10px;
+  }
+  .touch #wave {
+    top: var(--top);
+    left: calc(var(--left) + 130px);
+    max-width: calc(100vw - var(--left) - var(--right) - 180px);
+    line-height: 1.35;
+  }
+  .touch #clock {
+    right: auto;
+    left: calc(var(--left) + 135px);
+    top: calc(var(--top) + 35px);
+  }
+  .touch #boss {
+    top: calc(var(--top) + 60px);
+    width: min(88vw, 400px);
+  }
+  .touch #status {
+    top: calc(var(--top) + 116px);
+    font-size: 13px;
+  }
+  .touch #cross {
+    width: 22px;
+    height: 22px;
+  }
+  .touch #readout {
+    bottom: calc(var(--bottom) + var(--tile) * 3 + var(--gap) * 2 + 12px);
+  }
+  .touch #stick {
+    bottom: calc(var(--bottom) + 0.4 * var(--tile));
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  .touch .brief p {
+    display: none;
+  }
+  .touch .brief {
+    gap: 5px;
+  }
+  .touch .livery {
+    gap: 5px;
+  }
+  .touch #colors {
+    gap: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .touch header {
+    left: max(3vw, var(--left));
+    right: max(3vw, var(--right));
+  }
+  .touch .brief,
+  .touch #workshop {
+    left: max(3vw, var(--left));
+    width: clamp(255px, 41vw, 380px);
+    top: calc(var(--top) + 49px);
+    bottom: var(--bottom);
+    transform: none;
+    max-height: none;
+  }
+  .touch .brief {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4px, 1.6vh, 11px);
+    justify-content: center;
+  }
+  .touch .brief h1 {
+    font-size: min(7vw, 10.5vh);
+    margin: 0;
+    line-height: 0.96;
+  }
+  .touch .brief h1 br,
+  .touch .intel {
+    display: none;
+  }
+  .touch .brief p {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.32;
+  }
+  .touch .difficulty {
+    margin: 0;
+  }
+  .touch #deploy,
+  .touch #bayActions {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+  }
+  .touch #deploy,
+  .touch #bayActions button {
+    height: clamp(39px, 10.7vh, 51px);
+  }
+  .touch .brief .eyebrow {
+    gap: 0.8em;
+  }
+  .touch #contracts {
+    margin-left: auto;
+  }
+  .touch #workshop {
+    padding: 8px 9px 0;
+    background: #080f18dd;
+  }
+  .touch #workshop h2,
+  .touch #workshop .eyebrow {
+    display: none;
+  }
+  .touch #classes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4px;
+  }
+  .touch #workshop #classes button {
+    padding: 0 5px;
+    gap: 0;
+    font-size: 10px;
+  }
+  .touch #workshop #tabs button {
+    font-size: 10px;
+  }
+  .touch footer {
+    left: auto;
+    right: max(3vw, var(--right));
+  }
+  .touch .livery strong {
+    font-size: 11px;
+  }
+  .touch #colors {
+    gap: 10px;
+  }
+  .touch #colors button {
+    width: 23px;
+    height: 23px;
+  }
+  .touch #modal {
+    width: min(690px, 92vw);
+    padding: 14px;
+  }
+  .touch #modal h2 {
+    font-size: 26px;
+    margin: 0.2em 0;
+  }
+  .touch #modal .eyebrow {
+    display: none;
+  }
+  .touch #touchHelp {
+    column-count: 2;
+    column-gap: 20px;
+  }
+  .touch #touchHelp p {
+    break-inside: avoid;
+    margin: 0 0 0.55em;
+    font-size: 13px;
+  }
+  .touch dialog button {
+    width: 48% !important;
+    display: inline-flex;
+    margin: 0.7em 1% 0 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 365px) {
+  .touch .brief p {
+    display: none;
+  }
+  .touch .brief {
+    gap: 4px;
+  }
+}
+@media (orientation: landscape) and (max-width: 640px) {
+  .touch #readout {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .touch #status {
+    top: calc(var(--top) + 80px);
+  }
+  .touch .online {
+    display: none;
+  }
+}

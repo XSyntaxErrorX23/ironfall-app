@@ -1,0 +1,252 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080e16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="apple-touch-icon" href="/touch-icon.png" />
+    <title>IRONFALL — Mech Operations</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/mobile.css" />
+  </head>
+  <body>
+    <canvas id="screen" aria-label="3D mech viewport"></canvas>
+    <main id="hangar">
+      <header>
+        <div class="logo"><img src="/mark.svg" alt="" />IRONFALL</div>
+        <nav>
+          <span class="online"><i></i> <span id="career"></span></span>
+          <button id="sound" aria-label="Mute audio" title="Toggle audio">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" />
+              <path class="volume" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+              <path class="muted" d="m16 9 6 6m-6 0 6-6" />
+            </svg>
+          </button>
+          <button id="controls" aria-label="Controls">
+            <svg viewBox="0 0 24 24">
+              <rect x="1" y="5" width="22" height="14" rx="2" />
+              <path d="M4 9h2m2 0h2m2 0h2m2 0h3M4 12h2m2 0h2m2 0h2m2 0h3M7 15h10" /></svg
+            >Controls
+          </button>
+        </nav>
+      </header>
+      <section class="brief">
+        <div class="eyebrow">
+          <b class="slashes"></b> Mission
+          <div id="contracts" role="group" aria-label="Select mission"></div>
+        </div>
+        <h1>
+          Dust<br />
+          Breach
+        </h1>
+        <p>Defend the refinery against three waves of drones and their leader, Vesper.</p>
+        <div class="intel">
+          <svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
+          ><span id="stageCount">03 Waves</span> <em></em
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 0v7m0 10v7M0 12h7m10 0h7" /></svg
+          ><span id="unitCount">12 Hostiles</span>
+        </div>
+        <label class="difficulty"
+          >Difficulty
+          <select id="difficulty"></select
+          ><span id="multiplier"></span
+        ></label>
+        <button id="deploy" class="primary">
+          Deploy
+          <svg viewBox="0 0 31 24"><path d="M2 2h7l7 10-7 10H2l7-10zm12 0h7l7 10-7 10h-7l7-10z" /></svg>
+        </button>
+        <div id="bayActions">
+          <button id="customize">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h4m4 0h10" />
+              <circle cx="11" cy="6" r="2" />
+              <circle cx="16" cy="12" r="2" />
+              <circle cx="9" cy="18" r="2" /></svg
+            >Workshop
+          </button>
+          <button id="duel" title="Duel Vesper directly">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="m3 3 5 1 12 14-2 2L4 8zm12 14 4-4m-3 7 5-5M7 13l-4 5 3 2 4-5m-7 0 6 6m4-13 4-4 4-1-1 5-4 4"
+              /></svg
+            >Duel
+          </button>
+        </div>
+      </section>
+      <section id="workshop" hidden aria-label="Workshop">
+        <div class="eyebrow"><b class="slashes"></b>Workshop <span id="wallet"></span></div>
+        <h2 id="frameName"></h2>
+        <div class="segments" id="tabs">
+          <button data-tab="frames">Frame</button>
+          <button data-tab="assembly">Parts</button>
+          <button data-tab="store">Shop</button>
+          <button data-tab="paint">Paint</button>
+          <button data-tab="graphics">Graphics</button>
+        </div>
+        <div id="frames" class="sheet">
+          <div id="classes"></div>
+          <button id="unlock" hidden></button>
+        </div>
+        <div id="assembly" class="sheet" hidden>
+          <label>Core<select id="core"></select></label>
+          <label>Arms<select id="arms"></select></label>
+          <label>Legs<select id="legs"></select></label>
+          <label>Module<select id="module"></select></label>
+          <p id="modStats"></p>
+        </div>
+        <div id="store" class="sheet" hidden>
+          <div id="upgrades"></div>
+          <p>Each purchase equips the module. Swap it in Parts. Unlock complete sets in Frame.</p>
+        </div>
+        <dl id="stats"></dl>
+        <div id="paint" class="sheet" hidden>
+          <div id="pigments"></div>
+          <label>Finish<select id="finish"></select></label>
+          <label>Shoulder decals<input id="decals" type="checkbox" /></label>
+          <button id="factory">Restore factory paint</button>
+        </div>
+        <div id="graphics" class="sheet" hidden>
+          <label>Quality<select id="quality"></select></label>
+          <p id="profile"></p>
+          <label
+            >Camera shake<select id="shake">
+              <option>Full</option>
+              <option>Reduced</option>
+              <option>Off</option>
+            </select></label
+          >
+          <label>Show frame rate<input type="checkbox" id="counter" /></label>
+        </div>
+        <button id="done" class="primary">Done <span>✓</span></button>
+      </section>
+      <footer>
+        <div class="hangar-id"><span></span>Hangar &nbsp; / &nbsp; 01</div>
+        <div class="drag">
+          <svg viewBox="0 0 24 24">
+            <rect x="6" y="2" width="12" height="20" rx="6" />
+            <path d="M12 6v5M3 9l-2 3 2 3m18-6 2 3-2 3" /></svg
+          >Drag to rotate &nbsp; / &nbsp; Scroll to zoom
+        </div>
+        <div class="livery">
+          <strong id="badge"><span>VX-07</span> Kestrel</strong>
+          <div id="colors" aria-label="Accent paint"></div>
+        </div>
+      </footer>
+    </main>
+    <output id="fps" hidden></output>
+    <section id="hud" hidden>
+      <div id="damage"></div>
+      <div id="markers"></div>
+      <div id="wave"></div>
+      <div id="clock"></div>
+      <section id="boss" hidden>
+        <div><span id="bossName">Vesper</span> <small id="intent"></small><b id="rivalHP"></b></div>
+        <meter id="rivalArmor" aria-label="Vesper armor"></meter>
+        <meter id="strain" aria-label="Vesper stagger"></meter>
+      </section>
+      <div id="readout"><span id="lock"></span><span id="velocity"></span></div>
+      <button id="pause" aria-label="Pause">Ⅱ</button>
+      <div id="cross"></div>
+      <div id="cut" hidden></div>
+      <div id="status"></div>
+      <div id="meters">
+        <div>Armor <b id="hp"></b></div>
+        <meter id="armor" max="100"></meter>
+        <div>Energy <b id="en"></b></div>
+        <meter id="energy" max="100"></meter>
+      </div>
+      <div id="pad" aria-label="Flight controls">
+        <div id="stick" aria-label="Move"><i></i></div>
+        <div id="actions">
+          <button data-action="dive" aria-label="Dive">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l7 6 7-6M5 12l7 6 7-6M5 21h14" /></svg
+            ><span>Dive</span>
+          </button>
+          <button data-action="lift" aria-label="Rise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18l7-6 7 6M5 11l7-6 7 6" /></svg
+            ><span>Rise</span>
+          </button>
+          <button data-action="cycle" aria-label="Lock">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0" /></svg
+            ><span>Lock</span>
+          </button>
+          <button data-action="charge" aria-label="Charge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z" /></svg
+            ><span>Charge</span>
+          </button>
+          <button data-action="fire" aria-label="Fire">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 0v8m0 8v8M0 12h8m8 0h8M11 12h2" /></svg
+            ><span>Fire</span>
+          </button>
+          <button data-action="salvo" aria-label="Salvo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 19 10 5l1 6-8 8Zm7 0L20 3v7L10 19Zm6 2 6-7" /></svg
+            ><span>Salvo</span>
+          </button>
+          <button data-action="blade" aria-label="Blade">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20 8 16M4 12l8 8M7 15 17 4l4-1-1 4L9 17" /></svg
+            ><span>Blade</span>
+          </button>
+          <button data-action="dash" aria-label="Boost">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l8 8-8 8M12 4l8 8-8 8" /></svg
+            ><span>Boost</span>
+          </button>
+        </div>
+      </div>
+      <div id="weapons">
+        <div>Pulse rifle <kbd>LMB</kbd></div>
+        <div><span id="salvo"></span><kbd>RMB</kbd></div>
+        <div><span id="charge"></span><kbd>Q</kbd></div>
+        <div><span id="blade"></span><kbd>E</kbd></div>
+      </div>
+    </section>
+    <dialog id="modal">
+      <div class="eyebrow"><b class="slashes"></b>Ironfall</div>
+      <h2 id="heading"></h2>
+      <div id="summary"></div>
+      <div id="reward" hidden></div>
+      <section id="touchHelp">
+        <p><b>Move</b> with the left stick. Hold Rise to fly. Tap Boost to dash or Dive to drop.</p>
+        <p>
+          <b>Aim</b> by swiping the view or dragging Fire. Lock tracks a target. Next switches targets.
+        </p>
+        <p>
+          <b>Hold Fire</b> for continuous shots. Hold Charge and release to fire a pulse. Use Blade
+          within 24 m. Salvo needs a target.
+        </p>
+        <p>In the hangar, drag to rotate and pinch to zoom.</p>
+      </section>
+      <div id="keys">
+        <div>Move <kbd>W A S D</kbd></div>
+        <div>Turn &amp; aim <kbd>Mouse / Arrows</kbd></div>
+        <div>Track / cycle target <kbd>Tab</kbd></div>
+        <div>Quick boost <kbd>Shift</kbd></div>
+        <div>Ascend / dive <kbd>Space / C</kbd></div>
+        <div>Vertical boost <kbd>Space + Shift</kbd></div>
+        <div>Pulse rifle <kbd>LMB / F</kbd></div>
+        <div>Missile salvo <kbd>RMB / R</kbd></div>
+        <div>Charge &amp; release <kbd>Hold Q</kbd></div>
+        <div>Blade lunge <kbd>E</kbd></div>
+        <div>Break cover <kbd>Boost / charge</kbd></div>
+        <div>Pause <kbd>Esc / P</kbd></div>
+        <p>
+          Tab tracks a target until you aim manually. Fill the yellow stagger bar to interrupt attacks
+          and deal extra damage. Use the blade within 24 m.
+        </p>
+      </div>
+      <button class="primary" id="confirm">Return</button>
+      <button id="leave">Return to hangar</button>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
